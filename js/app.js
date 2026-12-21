@@ -2290,7 +2290,7 @@ function hlidejKlavesnici() {
 }
 
 // ================= START =================
-const VERZE = '1.2.0';
+const VERZE = '1.2.1';
 async function start() {
   const uv = $('#uvod-verze'); if (uv) uv.textContent = 'verze ' + VERZE; // úvodní obrazovka
   await nactiNastaveni();

@@ -178,8 +178,9 @@ html:not(.vse)[data-tab=pokladna]:not([data-vzhled=c])[data-krok=uctenka] body>h
 
 /* Po zaplacení: „Nový úkon“ jemně pulzuje */
 .ks-ved{display:flex;align-items:center;justify-content:center;gap:10px}
-.ks-pulz{position:relative;animation:ksDech 1.8s ease-in-out infinite}
-.ks-pulz::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 0 var(--hl);animation:ksKruh 1.8s ease-out infinite}
-@keyframes ksDech{50%{transform:scale(1.018)}}
-@keyframes ksKruh{0%{box-shadow:0 0 0 0 var(--hl);opacity:.55}80%,100%{box-shadow:0 0 0 13px var(--hl);opacity:0}}
-@media (prefers-reduced-motion: reduce){.ks-pulz,.ks-pulz::after{animation:none}}
+/* Tlačítko se nehýbe; mění se jen průhlednost záře v samostatné vrstvě, takže se nic nepřekresluje.
+   Záře začíná i končí na nule, proto na konci smyčky nic neskočí. */
+.ks-pulz{position:relative;isolation:isolate}
+.ks-pulz::before{content:'';position:absolute;z-index:-1;inset:-9px;border-radius:calc(var(--r-hl) + 9px);background:var(--hl);opacity:0;pointer-events:none;will-change:opacity;animation:ksZare 2.2s ease-in-out infinite}
+@keyframes ksZare{0%,100%{opacity:0}50%{opacity:.45}}
+@media (prefers-reduced-motion: reduce){.ks-pulz::before{animation:none}}
