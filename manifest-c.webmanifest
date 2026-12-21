@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "Marcela masáže – pokladna",
+  "short_name": "Marcela masáže",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fcedf1",
+  "theme_color": "#fcedf1",
+  "lang": "cs",
+  "icons": [
+    {
+      "src": "icons/c-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/c-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/c-mask.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
