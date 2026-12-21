@@ -133,6 +133,8 @@ html:not(.vse)[data-tab=pokladna]:not([data-vzhled=c])[data-krok=uctenka] body>h
 #uvod .ua,#uvod .ub,#uvod .uc{display:none}[data-vzhled=a] #uvod .ua,[data-vzhled=b] #uvod .ub,[data-vzhled=c] #uvod .uc{display:block}
 #uvod .u-text{text-align:center;line-height:1.1;font-size:46px;font-weight:600;padding:0 12px}#uvod .u-text small{display:block;font-size:.5em;font-weight:500;color:var(--hlava-s);line-height:1.3}
 [data-vzhled=b] #uvod .u-text{font-weight:700;letter-spacing:-.03em;text-transform:lowercase}[data-vzhled=c] #uvod .u-text{font:700 62px/1.05 "Dancing Script",cursive}[data-vzhled=c] #uvod .u-text small{font:700 23px/1.3 Nunito,sans-serif;color:#a62f63}
+#uvod .u-verze{position:absolute;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));text-align:center;font-size:14px;font-weight:500;color:var(--hlava-t);opacity:.8;animation:uVerze .5s .4s both}
+@keyframes uVerze{from{opacity:0}}
 #uvod *{--d:4.2s}
 @keyframes aKapka{0%{transform:translateY(-70px);opacity:0}8%{opacity:1}20%{transform:translateY(50px);opacity:1}30%{transform:translateY(-8px)}36%,100%{transform:translateY(0);opacity:1}}
 @keyframes aTah{0%,19%{stroke-dashoffset:1;opacity:0}20%{stroke-dashoffset:1;opacity:1}44%,100%{stroke-dashoffset:0;opacity:1}}
@@ -162,3 +164,22 @@ html:not(.vse)[data-tab=pokladna]:not([data-vzhled=c])[data-krok=uctenka] body>h
 .modal .radek-tl .tl{flex:1 1 40%}
 @media (max-width:350px){header button.stav{max-width:84px;font-size:11px}[data-vzhled=a] .ks-dl-h b{font-size:16px}.ks-dl-d em{font-size:18px}.ks-suma h2{font-size:40px}.ks-hl{font-size:17px!important;padding:10px 14px}.ks-pata.radek .ks-hl{padding:10px 20px}}
 @media (max-width:350px){header .znak{display:none}}
+
+/* ---------- Okno dokladu (tahy prstem) ---------- */
+.modal-bg:has(.doklad-okno){padding:calc(env(safe-area-inset-top) + 10px) 12px max(12px,env(safe-area-inset-bottom))}
+.modal.doklad-okno{display:flex;flex-direction:column;max-height:100%;overflow:hidden;padding:0;will-change:transform}
+.do-hlava{flex:none;height:26px;display:grid;place-items:center;touch-action:none}
+.do-uchyt{width:44px;height:5px;border-radius:3px;background:var(--cara);transition:background .15s,width .15s}.pustit .do-uchyt{background:var(--hl);width:76px}
+.do-list{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;padding:2px 16px 8px}
+.do-list h3{margin:0 0 12px}.do-list .nahled{max-width:none}
+.do-lista{flex:none;display:flex;align-items:center;justify-content:center;gap:14px;border-top:1px solid var(--cara);color:var(--sede);font-size:15px;font-weight:600;touch-action:none}
+.do-lista span{min-width:52px;text-align:center}.do-lista button{width:56px;height:44px;border:0;background:none;color:var(--akc);display:grid;place-items:center}.do-lista button:disabled{opacity:.3}.do-lista svg{width:24px;height:24px}
+.modal .do-pata{flex:none;margin:0;padding:4px 16px 16px;touch-action:none}
+
+/* Po zaplacení: „Nový úkon“ jemně pulzuje */
+.ks-ved{display:flex;align-items:center;justify-content:center;gap:10px}
+.ks-pulz{position:relative;animation:ksDech 1.8s ease-in-out infinite}
+.ks-pulz::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 0 var(--hl);animation:ksKruh 1.8s ease-out infinite}
+@keyframes ksDech{50%{transform:scale(1.018)}}
+@keyframes ksKruh{0%{box-shadow:0 0 0 0 var(--hl);opacity:.55}80%,100%{box-shadow:0 0 0 13px var(--hl);opacity:0}}
+@media (prefers-reduced-motion: reduce){.ks-pulz,.ks-pulz::after{animation:none}}

@@ -1,5 +1,5 @@
 // Service worker – pokladna funguje i bez internetu (EET se pak dopošle).
-const CACHE = 'marcela-masaze-v1.0.0';
+const CACHE = 'marcela-masaze-v1.2.0';
 const KNIHOVNY = 'marcela-masaze-lib';
 // Na adrese github.io běží víc aplikací se společnou mezipamětí – mažeme jen vlastní.
 const SOUBORY = [

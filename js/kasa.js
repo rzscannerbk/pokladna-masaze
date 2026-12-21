@@ -143,7 +143,7 @@ export function vytvorKasu(api) {
     const [t, i, h, s] = stavEet(doklad);
     el.innerHTML = `${vzhled() === 'c' ? kroky(2) : ''}<div class="ks-vysl ${t}"><span class="ks-vik">${i}</span><div><h2>${h}</h2><small>${esc(s)}</small></div></div>
       <div class="ks-obsah ks-uct"><img src="${uctenka.url}" alt="Účtenka ${esc(doklad.id)}, ${castka(doklad.celkem)}"></div>
-      <footer class="ks-pata dve"><button class="ks-hl" data-uloz>${I.uloz}Uložit účtenku</button><button class="ks-ved" data-novy>Nový úkon</button></footer>`;
+      <footer class="ks-pata dve"><button class="ks-hl ks-pulz" data-novy>${I.plus}Nový úkon</button><button class="ks-ved" data-uloz>${I.uloz}Uložit účtenku</button></footer>`;
     el.onclick = e => {
       const b = e.target.closest('button'); if (!b) return;
       if ('uloz' in b.dataset) api.uloz(uctenka.blob, `uctenka-${doklad.id}.png`);
@@ -164,6 +164,12 @@ export function vytvorKasu(api) {
     krok: () => krok,
     // z historie (tlačítko / tah zpět); k účtence se dopředu nevrací
     nastavKrok(k) { if (bezi) return; krok = k === 'platba' ? 'platba' : k === 'uctenka' && doklad ? 'uctenka' : 'ukony'; },
+    // po změně vzhledu má rozpracovaná účtenka dostat nové logo
+    async vzhledZmenen() {
+      if (!doklad || krok !== 'uctenka') return;
+      await pripravUctenku();
+      if (krok === 'uctenka' && !el.hidden) kresli();
+    },
     // doklad se mezitím doposlal z fronty → překreslit stav i účtenku
     async dokladZmenen(d) {
       if (krok !== 'uctenka' || !doklad || d.klic !== doklad.klic) return;
